@@ -8,107 +8,848 @@
 <meta property="og:description" content="Найзуудтайгаа нэг өрөөнд нэгдэж хөгжилтэй тогло!">
 <meta name="theme-color" content="#090914">
 <title>PARTY WORLD</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#080812;--panel:#111326;--panel2:#171a33;--pink:#ff42c6;--blue:#48d9ff;--text:#f7f5ff;--muted:#a6a8c5;--line:#303451}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 10%,#27123e 0,transparent 32%),radial-gradient(circle at 85% 20%,#092e49 0,transparent 30%),var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent)}
-.wrap{width:min(1100px,92%);margin:auto;padding:28px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:800 17px Orbitron,sans-serif;letter-spacing:2px}.brand b{color:var(--pink);text-shadow:0 0 18px #ff42c688}.status{color:var(--muted);font-size:13px}.hero{text-align:center;padding:60px 0 34px}.eyebrow{color:var(--blue);letter-spacing:4px;font-size:11px;font-weight:900}.hero h1{font:800 clamp(36px,8vw,76px) Orbitron,sans-serif;margin:14px 0;background:linear-gradient(90deg,#fff,var(--pink),var(--blue));background-clip:text;color:transparent;filter:drop-shadow(0 0 20px #a044ff55)}.hero p{color:var(--muted);max-width:580px;margin:0 auto 24px}.card{background:linear-gradient(145deg,#15172cdd,#0f1020ee);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 60px #0005}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.row{display:flex;gap:10px;flex-wrap:wrap}.field{background:#090b19;border:1px solid #343955;color:white;padding:14px 15px;border-radius:12px;font:700 15px Nunito;min-width:0;flex:1}.btn{border:0;border-radius:12px;padding:13px 18px;color:#090914;background:linear-gradient(100deg,var(--pink),var(--blue));font:900 14px Nunito;cursor:pointer;box-shadow:0 0 22px #b747d633;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.btn.secondary{background:#222641;color:white;border:1px solid #414867;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.section-title{font:700 19px Orbitron;margin:0 0 15px}.muted{color:var(--muted)}.game{cursor:pointer;transition:.2s;min-height:145px}.game:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 0 25px #ff42c622}.emoji{font-size:30px}.game h3{margin:8px 0 4px}.game p{margin:0;color:var(--muted);font-size:13px}.hidden{display:none!important}.pill{display:inline-block;border:1px solid #414867;border-radius:99px;padding:5px 10px;color:var(--blue);font-size:12px}.players{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.player{background:#20233e;border:1px solid #3a4063;border-radius:99px;padding:7px 12px;font-size:13px}.bigcode{font:800 32px Orbitron;color:var(--blue);letter-spacing:5px}.gamebox{min-height:180px;background:#090b19;border:1px solid #343955;border-radius:16px;padding:20px;margin:14px 0}.question{font-size:clamp(20px,4vw,30px);font-weight:900;line-height:1.3}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:18px}.answer{padding:14px;border:1px solid #3c4264;background:#1a1e37;color:white;border-radius:12px;font-weight:800;cursor:pointer}.answer:hover{border-color:var(--blue)}textarea.field{width:100%;min-height:100px;resize:vertical}.wheel{width:190px;height:190px;border-radius:50%;margin:18px auto;background:conic-gradient(var(--pink),#a34cff,var(--blue),#a34cff,var(--pink));display:grid;place-items:center;box-shadow:0 0 35px #8b43ff55}.wheel span{background:#101225;border-radius:50%;width:145px;height:145px;display:grid;place-items:center;text-align:center;padding:12px;font-weight:900}.notice{font-size:13px;color:#ffc9ed;line-height:1.5;margin-top:12px}.footer{text-align:center;color:#777c9d;font-size:12px;margin-top:28px}
-@media(max-width:600px){.hero{padding:42px 0 24px}.card{padding:18px}.top{align-items:flex-start}.status{text-align:right}}
+:root{
+--bg:#080812;--panel:#111326;--panel2:#171a33;
+--pink:#ff42c6;--blue:#48d9ff;
+--text:#f7f5ff;--muted:#a6a8c5;--line:#303451
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(circle at 15% 10%,#27123e 0,transparent 32%),radial-gradient(circle at 85% 20%,#092e49 0,transparent 30%),var(--bg);
+color:var(--text);font-family:Nunito,system-ui,sans-serif;min-height:100vh
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;
+background-image:radial-gradient(#fff 1px,transparent 1px);
+background-size:42px 42px
+}
+.wrap{width:min(1100px,92%);margin:auto;padding:28px 0 60px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:800 17px Orbitron,sans-serif;letter-spacing:2px}
+.brand b{color:var(--pink);text-shadow:0 0 18px #ff42c688}
+.status{color:var(--muted);font-size:13px}
+.hero{text-align:center;padding:60px 0 34px}
+.eyebrow{color:var(--blue);letter-spacing:4px;font-size:11px;font-weight:900}
+.hero h1{
+font:800 clamp(36px,8vw,76px) Orbitron,sans-serif;margin:14px 0;
+background:linear-gradient(90deg,#fff,var(--pink),var(--blue));
+background-clip:text;color:transparent;filter:drop-shadow(0 0 20px #a044ff55)
+}
+.hero p{color:var(--muted);max-width:580px;margin:0 auto 24px}
+.card{
+background:linear-gradient(145deg,#15172cdd,#0f1020ee);
+border:1px solid var(--line);border-radius:22px;padding:24px;
+box-shadow:0 18px 60px #0005
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{
+background:#090b19;border:1px solid #343955;color:white;
+padding:14px 15px;border-radius:12px;font:700 15px Nunito;min-width:0;flex:1
+}
+.btn{
+border:0;border-radius:12px;padding:13px 18px;color:#090914;
+background:linear-gradient(100deg,var(--pink),var(--blue));
+font:900 14px Nunito;cursor:pointer;box-shadow:0 0 22px #b747d633;transition:.2s
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.secondary{background:#222641;color:white;border:1px solid #414867;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.section-title{font:700 19px Orbitron;margin:0 0 15px}
+.muted{color:var(--muted)}
+.game{cursor:pointer;transition:.2s;min-height:145px}
+.game:hover,.game.selected{
+transform:translateY(-3px);border-color:var(--pink);box-shadow:0 0 25px #ff42c622
+}
+.emoji{font-size:30px}
+.game h3{margin:8px 0 4px}
+.game p{margin:0;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.pill{
+display:inline-block;border:1px solid #414867;border-radius:99px;
+padding:5px 10px;color:var(--blue);font-size:12px
+}
+.players{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.player{
+background:#20233e;border:1px solid #3a4063;border-radius:99px;
+padding:7px 12px;font-size:13px
+}
+.bigcode{font:800 32px Orbitron;color:var(--blue);letter-spacing:5px}
+.gamebox{
+min-height:180px;background:#090b19;border:1px solid #343955;
+border-radius:16px;padding:20px;margin:14px 0
+}
+.question{font-size:clamp(20px,4vw,30px);font-weight:900;line-height:1.3}
+.answers{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:10px;margin-top:18px
+}
+.answer{
+padding:14px;border:1px solid #3c4264;background:#1a1e37;
+color:white;border-radius:12px;font-weight:800;cursor:pointer
+}
+.answer:hover{border-color:var(--blue)}
+textarea.field{width:100%;min-height:100px;resize:vertical}
+.wheel{
+width:190px;height:190px;border-radius:50%;margin:18px auto;
+background:conic-gradient(var(--pink),#a34cff,var(--blue),#a34cff,var(--pink));
+display:grid;place-items:center;box-shadow:0 0 35px #8b43ff55
+}
+.wheel span{
+background:#101225;border-radius:50%;width:145px;height:145px;
+display:grid;place-items:center;text-align:center;padding:12px;font-weight:900
+}
+.notice{font-size:13px;color:#ffc9ed;line-height:1.6;margin-top:12px}
+.feed{display:grid;gap:9px;margin-top:14px}
+.feeditem{background:#171a33;border:1px solid #343955;border-radius:12px;padding:12px}
+.scoretable{width:100%;border-collapse:collapse;margin-top:12px}
+.scoretable td,.scoretable th{text-align:left;padding:9px;border-bottom:1px solid #303451}
+.scoretable th{color:var(--blue)}
+.footer{text-align:center;color:#777c9d;font-size:12px;margin-top:28px}
+@media(max-width:600px){
+.hero{padding:42px 0 24px}.card{padding:18px}
+.top{align-items:flex-start}.status{text-align:right}.bigcode{font-size:27px}
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">✦ <b>PARTY</b> WORLD</div><div class="status" id="connection">Холболт шалгаж байна…</div></header>
-<section class="hero"><div class="eyebrow">ONE LINK · ONE ROOM · ENDLESS FUN</div><h1>PARTY WORLD</h1><p>Найзуудыгаа урь. Өрөөний кодоо хуваалц. Инээдтэй тоглоомуудаа хамтдаа эхлүүл!</p></section>
+
+<header class="top">
+<div class="brand">✦ <b>PARTY</b> WORLD</div>
+<div class="status" id="connection">Холболт шалгаж байна…</div>
+</header>
+
+<section class="hero">
+<div class="eyebrow">ONE LINK · ONE ROOM · ENDLESS FUN</div>
+<h1>PARTY WORLD</h1>
+<p>Найзуудаа урь. Өрөөний кодоо хуваалц. Инээдтэй тоглоомуудаа хамтдаа эхлүүл!</p>
+</section>
+
 <section id="home" class="grid">
 <div class="card">
 <h2 class="section-title">ӨРӨӨ ҮҮСГЭХ</h2>
 <input id="hostName" class="field" maxlength="18" placeholder="Таны нэр">
-<div style="height:10px"></div><button class="btn" id="createBtn">✦ ШИНЭ ӨРӨӨ ҮҮСГЭХ</button>
+<div style="height:10px"></div>
+<button class="btn" id="createBtn">✦ ШИНЭ ӨРӨӨ ҮҮСГЭХ</button>
 <p class="muted" style="font-size:12px">Өрөө үүсгэгч тоглоом сонгож, эхлүүлэх боломжтой.</p>
 </div>
+
 <div class="card">
 <h2 class="section-title">ӨРӨӨНД НЭГДЭХ</h2>
 <input id="joinName" class="field" maxlength="18" placeholder="Таны нэр">
-<div style="height:10px"></div><input id="roomCode" class="field" maxlength="6" placeholder="6 оронтой код" style="text-transform:uppercase">
-<div style="height:10px"></div><button class="btn secondary" id="joinBtn">ӨРӨӨНД НЭГДЭХ →</button>
+<div style="height:10px"></div>
+<input id="roomCode" class="field" maxlength="6" placeholder="6 оронтой код" style="text-transform:uppercase">
+<div style="height:10px"></div>
+<button class="btn secondary" id="joinBtn">ӨРӨӨНД НЭГДЭХ →</button>
 </div>
 </section>
+
 <section id="lobby" class="card hidden" style="margin-top:18px">
-<div class="row" style="justify-content:space-between;align-items:center"><div><div class="muted">ТАНЫ ӨРӨӨНИЙ КОД</div><div class="bigcode" id="codeDisplay">------</div></div><button class="btn secondary" id="copyBtn">КОД ХУУЛАХ</button></div>
+<div class="row" style="justify-content:space-between">
+<div>
+<div class="muted">ТАНЫ ӨРӨӨНИЙ КОД</div>
+<div class="bigcode" id="codeDisplay">------</div>
+</div>
+<button class="btn secondary" id="copyBtn">КОД ХУУЛАХ</button>
+</div>
+
 <p class="muted">Энэ кодыг найзууддаа явуулаарай. Тэд сайт руу орж кодоор нэгдэнэ.</p>
-<div class="row"><span class="pill" id="count">0 тоглогч</span><span class="pill" id="hostLabel">Өрөө</span></div>
+<div class="row">
+<span class="pill" id="count">0 тоглогч</span>
+<span class="pill" id="hostLabel">Өрөө</span>
+</div>
+
 <div class="players" id="players"></div>
+
 <div id="hostControls" class="hidden" style="margin-top:22px">
-<h2 class="section-title">ТОГЛООМ СОНГОХ</h2><div class="grid" id="gameChoices"></div>
+<h2 class="section-title">ТОГЛООМ СОНГОХ</h2>
+<div class="grid" id="gameChoices"></div>
 <button class="btn" id="startBtn" style="margin-top:16px">ТОГЛООМ ЭХЛҮҮЛЭХ ✦</button>
 </div>
-<div id="guestWait" class="muted" style="margin-top:20px">Өрөөний эзэн тоглоом эхлүүлэхийг хүлээж байна…</div>
+
+<div id="guestWait" class="muted" style="margin-top:20px">
+Өрөөний эзэн тоглоом эхлүүлэхийг хүлээж байна…
+</div>
+
+<h3 class="section-title" style="margin-top:22px">🏆 НИЙТ ЧАНСАА</h3>
+<div id="lobbyScores" class="muted">Оноо хараахан алга.</div>
+
 <button class="btn secondary" id="leaveBtn" style="margin-top:18px">ӨРӨӨНӨӨС ГАРАХ</button>
 </section>
+
 <section id="play" class="card hidden" style="margin-top:18px">
-<div class="row" style="justify-content:space-between;align-items:center"><span class="pill" id="gameLabel">ТОГЛООМ</span><button class="btn secondary" id="backLobby">ӨРӨӨ РҮҮ БУЦАХ</button></div>
-<div id="gameContent" class="gamebox"></div><div class="muted" id="gameHint"></div>
+<div class="row" style="justify-content:space-between;align-items:center">
+<span class="pill" id="gameLabel">ТОГЛООМ</span>
+<button class="btn secondary" id="backLobby">ӨРӨӨ РҮҮ БУЦАХ</button>
+</div>
+<div id="gameContent" class="gamebox"></div>
+<div class="muted" id="gameHint"></div>
+<div class="row" id="hostGameControls" style="margin-top:14px"></div>
+<h3 class="section-title" style="margin-top:22px">🏆 ТОГЛООМЫН ОНОО</h3>
+<div id="playScores"></div>
 </section>
+
 <p class="footer">PARTY WORLD · Made for friends ✦</p>
 </div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, set, get, update, onValue, push, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const firebaseConfig = {
-  apiKey: "AIzaSyAdgVVA0yu2sLoZNj_q4MRw15HPgZ83aXI",
-  authDomain: "party-world-zgrp.firebaseapp.com",
-  databaseURL: "https://party-world-zgrp-default-rtdb.firebaseio.com",
-  projectId: "party-world-zgrp",
-  storageBucket: "party-world-zgrp.firebasestorage.app",
-  messagingSenderId: "661055365063",
-  appId: "1:661055365063:web:495147aeb7244cef5443e2",
-  measurementId: "G-E6FVHSMSNH"
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+getDatabase,ref,set,get,update,onValue,push,remove,runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* FIREBASE ТОХИРГОО */
+const firebaseConfig={
+apiKey:"AIzaSyAdgVVA0yu2sLoZNj_q4MRw15HPgZ83aXI",
+authDomain:"party-world-zgrp.firebaseapp.com",
+databaseURL:"https://party-world-zgrp-default-rtdb.firebaseio.com",
+projectId:"party-world-zgrp",
+storageBucket:"party-world-zgrp.firebasestorage.app",
+messagingSenderId:"661055365063",
+appId:"1:661055365063:web:495147aeb7244cef5443e2",
+measurementId:"G-E6FVHSMSNH"
 };
-const configured = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE_"));
-let db=null, room=null, me=null, isHost=false, unsubscribe=null, currentGame=null, selectedGame="meme";
+
+let db=null,room=null,me=null,isHost=false;
+let roomUnsub=null,selectedGame="meme",roomData=null;
+let renderedGameKey="";
+
 const $=id=>document.getElementById(id);
+const path=p=>ref(db,`rooms/${room}/${p}`);
+
 const games=[
- {id:"meme",icon:"😂",name:"Meme Battle",desc:"Хамгийн хөгжилтэй тайлбар бичээд санал өг!"},
- {id:"truth",icon:"🔥",name:"Truth or Dare",desc:"Үнэнээ хэлэх үү, даалгавар хийх үү?"},
- {id:"quiz",icon:"🧠",name:"Crazy Quiz",desc:"Хөгжилтэй асуултад хамгийн түрүүнд хариул!"},
- {id:"secret",icon:"🤫",name:"Secret Box",desc:"Нэргүй хөгжилтэй нууцаа хуваалц!"},
- {id:"wheel",icon:"🎡",name:"Random Wheel",desc:"Санамсаргүй азтан хэн болох вэ?"},
- {id:"who",icon:"🕵️",name:"Who Am I?",desc:"Нууц дүрээ асуултаар таагаарай!"}
+{id:"meme",icon:"😂",name:"Meme Battle",desc:"Тайлбар бичиж, бусдынхаа бүтээлд санал өг.",rules:"Нэг хөгжилтэй тайлбар бич. Бусдын тайлбарт санал өг. Өөрийнхөө тайлбарт санал өгөх боломжгүй. Хамгийн олон санал авсан хүн 3 оноо авна."},
+{id:"truth",icon:"🔥",name:"Truth or Dare",desc:"Үнэнээ хэлэх үү, даалгавар хийх үү?",rules:"ҮНЭН эсвэл ДААЛГАВАР сонго. Гарч ирсэн асуултад хариулах эсвэл даалгавраа биелүүл. Дуусгасан гэж тэмдэглэвэл 1 оноо авна."},
+{id:"quiz",icon:"🧠",name:"Crazy Quiz",desc:"Асуултад зөв хариулж оноо цуглуул.",rules:"Асуулт бүрт нэг хариулт сонго. Зөв хариулт 1 оноо. Нэг асуултад нэг л удаа хариулна. Өрөөний эзэн дараагийн асуултыг эхлүүлнэ."},
+{id:"secret",icon:"🤫",name:"Secret Box",desc:"Нэргүй нууц бичээд хэнийх болохыг таа.",rules:"Нэргүй хөгжилтэй confession бич. Дараа нь бусдын нууцын эзнийг таа. Зөв таавар бүр 2 оноо."},
+{id:"wheel",icon:"🎡",name:"Random Wheel",desc:"Өрөөнд байгаа тоглогчдоос азтан сонго.",rules:"Өрөөний эзэн хүрдийг эргүүлнэ. Өрөөнд байгаа тоглогчдоос нэг азтан сонгогдож 1 оноо авна."},
+{id:"who",icon:"🕵️",name:"Who Am I?",desc:"Бусдын сонгосон нууц дүрийг таа.",rules:"Дүрээ нууцаар сонго. Бусад тоглогчид дүрийг чинь таана. Зөв таасан хүн 2 оноо авна."}
 ];
-const quiz=[["Нэг өдөр амьтан болж хувирвал аль нь вэ?",["Муур 🐱","Оцон шувуу 🐧","Капибара 🦫","Наймаалж 🐙"]],["Хамгийн хэрэггүй супер хүч аль вэ?",["Ус норгох 💧","Өөрийнхөө нэрийг мартах 😵","Удаан анивчих 👀","Талх үнэрлэх 🍞"]],["Сургууль/ажил дээр гэнэт юу гарч ирвэл гоё вэ?",["Пицца 🍕","Амралтын өдөр 🏖️","Азын сугалаа 🎁","Унтлагын өрөө 🛌"]]];
-const truth=["Хамгийн хөгжилтэй эвгүй явдал чинь юу вэ?","Өөртөө өгсөн хамгийн сонин хоч юу вэ?","Нэг өдөр алдартай болбол юугаараа алдартай болох вэ?","Хамгийн сүүлд юунд чангаар инээсэн бэ?"];
-const dare=["10 секунд робот шиг бүжиглэ 🤖","Өөрийгөө мэдээний хөтлөгч гэж төсөөлөөд мэндэл 🎤","Дараагийн 2 минут бүх өгүүлбэрээ асуултаар төгсгө 😄","Хамгийн драмтай царайгаа гарга 🎭"];
-function show(id){["home","lobby","play"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
-function renderGames(){ $("gameChoices").innerHTML=games.map(g=>`<div class="card game ${selectedGame===g.id?'selected':''}" data-game="${g.id}"><div class="emoji">${g.icon}</div><h3>${g.name}</h3><p>${g.desc}</p></div>`).join("");document.querySelectorAll("[data-game]").forEach(el=>el.onclick=()=>{selectedGame=el.dataset.game;renderGames()})}
-function drawPlayers(data){const arr=Object.values(data?.players||{});$("count").textContent=arr.length+" тоглогч";$("players").innerHTML=arr.map(p=>`<span class="player">${escapeHtml(p.name)}${p.host?" 👑":""}</span>`).join("")}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function listen(){if(unsubscribe)unsubscribe();unsubscribe=onValue(ref(db,`rooms/${room}`),snap=>{const data=snap.val();if(!data){alert("Өрөө олдсонгүй эсвэл хаагдсан байна.");leave();return}drawPlayers(data);if(data.gameState?.active && $("play").classList.contains("hidden")){currentGame=data.gameState;renderGame(data.gameState)}if(!data.gameState?.active){show("lobby");$("hostControls").classList.toggle("hidden",!isHost);$("guestWait").classList.toggle("hidden",isHost);}})}
-async function enter(codeValue,name,host){room=codeValue;me=push(ref(db,`rooms/${room}/players`)).key;isHost=host;await set(ref(db,`rooms/${room}/players/${me}`),{name,host});$("codeDisplay").textContent=room;$("hostLabel").textContent=host?"Та өрөөний эзэн":"Зочин";$("hostControls").classList.toggle("hidden",!host);$("guestWait").classList.toggle("hidden",host);renderGames();show("lobby");listen()}
-async function create(){if(!db)return alert("Эхлээд Firebase тохиргоог холбоно уу. README зааврыг дагаарай.");const name=$("hostName").value.trim();if(!name)return alert("Нэрээ бичнэ үү.");let c=code();while((await get(ref(db,`rooms/${c}`))).exists())c=code();await set(ref(db,`rooms/${c}`),{createdAt:Date.now(),players:{},gameState:{active:false}});await enter(c,name,true)}
-async function join(){if(!db)return alert("Эхлээд Firebase тохиргоог холбоно уу. README зааврыг дагаарай.");const name=$("joinName").value.trim(),c=$("roomCode").value.trim().toUpperCase();if(!name||c.length!==6)return alert("Нэр болон 6 оронтой кодоо оруулна уу.");const snap=await get(ref(db,`rooms/${c}`));if(!snap.exists())return alert("Ийм кодтой өрөө олдсонгүй.");await enter(c,name,false)}
-function renderGame(state){currentGame=state;show("play");const g=games.find(x=>x.id===state.type);$("gameLabel").textContent=g?.name||"ТОГЛООМ";const d=state.data||{};let html="";
-if(state.type==="meme"){html=`<div class="question">😂 Meme Battle</div><p>${escapeHtml(d.prompt||"Энэ зурагт хамгийн хөгжилтэй тайлбар бич!")}</p><textarea class="field" id="memeText" placeholder="Инээдтэй тайлбараа бич…"></textarea><button class="btn" id="submitMeme" style="margin-top:10px">ИЛГЭЭХ</button><div id="submissions"></div>`}
-if(state.type==="truth"){html=`<div class="question">${escapeHtml(d.prompt||"Үнэнээ хэлэх үү, даалгавар хийх үү?")}</div><div class="answers"><button class="answer" id="truthBtn">ҮНЭН 💬</button><button class="answer" id="dareBtn">ДААЛГАВАР 🔥</button></div><div id="truthResult" class="notice"></div>`}
-if(state.type==="quiz"){html=`<div class="question">${escapeHtml(d.q||quiz[0][0])}</div><div class="answers">${(d.options||quiz[0][1]).map((a,i)=>`<button class="answer" data-answer="${i}">${escapeHtml(a)}</button>`).join("")}</div><div id="quizResult" class="notice"></div>`}
-if(state.type==="secret"){html=`<div class="question">🤫 Нууцаа үлдээгээрэй</div><textarea class="field" id="secretText" placeholder="Нэргүй хөгжилтэй нууц эсвэл confession…"></textarea><button class="btn" id="sendSecret" style="margin-top:10px">НЭРГҮЙ ИЛГЭЭХ</button><div id="secretFeed" class="notice"></div>`}
-if(state.type==="wheel"){html=`<div class="question">🎡 Хэн азтан болох вэ?</div><div class="wheel"><span id="wheelName">SPIN!</span></div><button class="btn" id="spinBtn">ЭРГҮҮЛЭХ</button>`}
-if(state.type==="who"){html=`<div class="question">🕵️ WHO AM I?</div><p>Нууц дүрээ сонгоод бусад хүнээс тийм/үгүй гэж хариулах асуулт асуу.</p><div class="answers">${["Муур 🐱","Супер баатар 🦸","Алдарт дуучин 🎤","Үлэг гүрвэл 🦖","Хаан/Хатан 👑","Робот 🤖"].map(a=>`<button class="answer whoPick">${a}</button>`).join("")}</div><div id="whoResult" class="notice"></div>`}
-$("gameContent").innerHTML=html;
-if(state.type==="meme"){$("submitMeme").onclick=async()=>{const v=$("memeText").value.trim();if(v)await push(ref(db,`rooms/${room}/gameState/submissions`),{text:v,by:me})};onValue(ref(db,`rooms/${room}/gameState/submissions`),s=>{$("submissions").innerHTML=Object.values(s.val()||{}).map(x=>`<p class="player">${escapeHtml(x.text)}</p>`).join("")})}
-if(state.type==="truth"){$("truthBtn").onclick=()=>{$("truthResult").textContent=truth[Math.floor(Math.random()*truth.length)]};$("dareBtn").onclick=()=>{$("truthResult").textContent=dare[Math.floor(Math.random()*dare.length)]}}
-if(state.type==="quiz")document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{$("quizResult").textContent="Хариултаа бүртгэлээ! 🎉";b.style.borderColor="var(--pink)"});
-if(state.type==="secret"){$("sendSecret").onclick=async()=>{let v=$("secretText").value.trim();if(v){await push(ref(db,`rooms/${room}/gameState/secrets`),{text:v});$("secretText").value="";$("secretFeed").textContent="Нэргүйгээр илгээлээ! 💜"}}}
-if(state.type==="wheel")$("spinBtn").onclick=()=>{const names=Object.values(window.lastPlayers||{}).map(p=>p.name);let i=0;const timer=setInterval(()=>{$("wheelName").textContent=names[Math.floor(Math.random()*names.length)]||"Азтан";if(++i>18){clearInterval(timer);$("wheelName").textContent=names[Math.floor(Math.random()*names.length)]||"Азтан 🎉"}},100)};
-if(state.type==="who")document.querySelectorAll(".whoPick").forEach(b=>b.onclick=()=>{$("whoResult").textContent="Чиний нууц дүр: "+b.textContent+" — бусдаар таалгаарай!"});
+
+const quiz=[
+{q:"Нэг өдөр амьтан болж хувирвал аль нь вэ?",o:["Муур 🐱","Оцон шувуу 🐧","Капибара 🦫","Наймаалж 🐙"],a:2},
+{q:"Нарны аймгийн хамгийн том гараг аль вэ?",o:["Дэлхий 🌍","Ангараг 🔴","Бархасбадь 🪐","Сугар ✨"],a:2},
+{q:"Хамгийн хэрэггүй супер хүч аль нь вэ?",o:["Ус норгох 💧","Өөрийнхөө нэрийг мартах 😵","Удаан анивчих 👀","Талх үнэрлэх 🍞"],a:1},
+{q:"Ямар амьтан найман хөлтэй вэ?",o:["Муур 🐱","Наймаалж 🐙","Морь 🐴","Туулай 🐰"],a:1},
+{q:"Долоо хоногт хэдэн өдөр байдаг вэ?",o:["5","6","7","8"],a:2}
+];
+
+const truths=[
+"Хамгийн хөгжилтэй эвгүй явдал чинь юу вэ?",
+"Өөртөө өгсөн хамгийн сонин хоч юу вэ?",
+"Нэг өдөр алдартай болбол юугаараа алдартай болох вэ?",
+"Хамгийн сүүлд юунд чангаар инээсэн бэ?",
+"Нууцаар дуртай ч бусдад хэлдэггүй хоол чинь юу вэ?"
+];
+
+const dares=[
+"10 секунд робот шиг бүжиглэ 🤖",
+"Өөрийгөө мэдээний хөтлөгч гэж төсөөлөөд мэндэл 🎤",
+"Дараагийн 2 минут бүх өгүүлбэрээ асуултаар төгсгө 😄",
+"Хамгийн драмтай царайгаа гарга 🎭",
+"10 секунд инээдтэй хоолойгоор ярь."
+];
+
+const characters=[
+"Муур 🐱","Супер баатар 🦸","Алдарт дуучин 🎤",
+"Үлэг гүрвэл 🦖","Хаан/Хатан 👑","Робот 🤖",
+"Сансрын нисгэгч 🚀","Пицца 🍕"
+];
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
-async function start(){if(!isHost)return;let data={};if(selectedGame==="quiz"){const q=quiz[Math.floor(Math.random()*quiz.length)];data={q:q[0],options:q[1]}}if(selectedGame==="truth")data={prompt:"ҮНЭН ҮҮ, ДААЛГАВАР УУ?"};if(selectedGame==="meme")data={prompt:"Энэ мөчид хамгийн инээдтэй meme тайлбар зохио!"};await update(ref(db,`rooms/${room}/gameState`),{active:true,type:selectedGame,data,startedAt:Date.now()})}
-async function leave(){if(unsubscribe){unsubscribe();unsubscribe=null}if(db&&room&&me)await remove(ref(db,`rooms/${room}/players/${me}`));room=null;me=null;show("home")}
-$("createBtn").onclick=create;$("joinBtn").onclick=join;$("startBtn").onclick=start;$("leaveBtn").onclick=leave;$("backLobby").onclick=()=>show("lobby");$("copyBtn").onclick=()=>navigator.clipboard.writeText(room).then(()=>$("copyBtn").textContent="ХУУЛАГДЛАА ✓");
-if(configured){try{const app=initializeApp(firebaseConfig);db=getDatabase(app);$("connection").textContent="● Firebase холбогдсон";$("connection").style.color="#72ffc6"}catch(e){$("connection").textContent="Firebase тохиргоо алдаатай"}}else{$("connection").textContent="Firebase тохиргоо хүлээж байна"}
+
+function show(id){
+["home","lobby","play"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
+}
+
+function makeCode(){
+return Math.random().toString(36).slice(2,8).toUpperCase();
+}
+
+function playerList(){
+return Object.entries(roomData?.players||{}).map(([id,p])=>({id,...p}));
+}
+
+function scores(){
+return roomData?.scores||{};
+}
+
+function scoreBoard(target){
+const ps=playerList().sort((a,b)=>(scores()[b.id]||0)-(scores()[a.id]||0));
+$(target).innerHTML=ps.length?
+`<table class="scoretable">
+<tr><th>#</th><th>Тоглогч</th><th>Оноо</th></tr>
+${ps.map((p,i)=>`
+<tr>
+<td>${i+1}</td>
+<td>${esc(p.name)}${p.id===me?" (Та)":""}</td>
+<td>${scores()[p.id]||0}</td>
+</tr>`).join("")}
+</table>`:"Оноо хараахан алга.";
+}
+
+function drawPlayers(){
+const ps=playerList();
+$("count").textContent=ps.length+" тоглогч";
+$("players").innerHTML=ps.map(p=>
+`<span class="player">${esc(p.name)}${p.host?" 👑":""}</span>`
+).join("");
+scoreBoard("lobbyScores");
+if(!$("play").classList.contains("hidden"))scoreBoard("playScores");
+}
+
+function renderGames(){
+$("gameChoices").innerHTML=games.map(g=>`
+<div class="card game ${selectedGame===g.id?"selected":""}" data-game="${g.id}">
+<div class="emoji">${g.icon}</div>
+<h3>${g.name}</h3>
+<p>${g.desc}</p>
+<p class="notice">📜 Дүрэм: ${g.rules}</p>
+</div>`).join("");
+
+document.querySelectorAll("[data-game]").forEach(el=>{
+el.onclick=()=>{
+selectedGame=el.dataset.game;
+renderGames();
+};
+});
+}
+
+function addPoints(id,n){
+return runTransaction(path(`scores/${id}`),current=>(Number(current)||0)+n);
+}
+
+function setHostControls(state){
+$("hostGameControls").innerHTML=isHost?`
+<button class="btn secondary" id="finishBtn">ҮР ДҮН ХАРАХ</button>
+${state.type==="quiz"&&state.phase!=="results"?
+'<button class="btn" id="nextQuestionBtn">ДАРААГИЙН АСУУЛТ →</button>':""}
+<button class="btn secondary" id="newRoundBtn">ШИНЭ ТОГЛООМ СОНГОХ</button>`:"";
+
+if(isHost){
+$("finishBtn").onclick=finishGame;
+const n=$("nextQuestionBtn");
+if(n)n.onclick=nextQuestion;
+$("newRoundBtn").onclick=async()=>{
+await update(path("gameState"),{active:false,phase:"lobby"});
+show("lobby");
+};
+}
+}
+
+function listen(){
+if(roomUnsub)roomUnsub();
+
+roomUnsub=onValue(path(""),snap=>{
+roomData=snap.val();
+
+if(!roomData){
+alert("Өрөө олдсонгүй эсвэл хаагдсан байна.");
+leave();
+return;
+}
+
+drawPlayers();
+const gs=roomData.gameState;
+
+if(gs?.active){
+const key=gs.type+":"+gs.phase+":"+(gs.data?.index??"");
+
+if($("play").classList.contains("hidden")||renderedGameKey!==key){
+renderGame(gs);
+}else{
+refreshGame(gs);
+}
+}else{
+show("lobby");
+$("hostControls").classList.toggle("hidden",!isHost);
+$("guestWait").classList.toggle("hidden",isHost);
+}
+});
+}
+
+async function enter(c,name,host){
+room=c;
+me=push(path("players")).key;
+isHost=host;
+
+await set(path(`players/${me}`),{
+name,host,joinedAt:Date.now()
+});
+
+$("codeDisplay").textContent=room;
+$("hostLabel").textContent=host?"Та өрөөний эзэн":"Зочин";
+$("hostControls").classList.toggle("hidden",!host);
+$("guestWait").classList.toggle("hidden",host);
+
+renderGames();
+show("lobby");
+listen();
+}
+
+async function create(){
+try{
+const name=$("hostName").value.trim();
+if(!name)return alert("Нэрээ бичнэ үү.");
+
+let c=makeCode();
+while((await get(ref(db,`rooms/${c}`))).exists())c=makeCode();
+
+await set(ref(db,`rooms/${c}`),{
+createdAt:Date.now(),
+players:{},
+scores:{},
+gameState:{active:false,phase:"lobby"}
+});
+
+await enter(c,name,true);
+}catch(e){
+alert("Өрөө үүсгэж чадсангүй: "+e.message);
+}
+}
+
+async function join(){
+try{
+const name=$("joinName").value.trim();
+const c=$("roomCode").value.trim().toUpperCase();
+
+if(!name||c.length!==6)
+return alert("Нэр болон 6 оронтой кодоо оруулна уу.");
+
+const s=await get(ref(db,`rooms/${c}`));
+if(!s.exists())return alert("Ийм кодтой өрөө олдсонгүй.");
+
+if(s.val().gameState?.active)
+return alert("Тоглоом эхэлсэн байна. Дараагийн тоглоомд нэгдээрэй.");
+
+await enter(c,name,false);
+}catch(e){
+alert("Өрөөнд нэгдэж чадсангүй: "+e.message);
+}
+}
+
+function gameRules(g){
+return `<div class="feeditem"><b>📜 Тоглоомын дүрэм</b><p>${esc(g.rules)}</p></div>`;
+}
+
+async function start(){
+if(!isHost)return;
+
+const data={};
+
+if(selectedGame==="meme")
+data.prompt="Энэ мөчид хамгийн инээдтэй meme тайлбар зохио!";
+
+if(selectedGame==="quiz")data.index=0;
+if(selectedGame==="truth")data.prompt="ҮНЭН ҮҮ, ДААЛГАВАР УУ?";
+if(selectedGame==="secret")data.prompt="Нэргүй хөгжилтэй нууцаа бичээд бусдын нууцыг таагаарай.";
+if(selectedGame==="who")data.prompt="Нууц дүрээ сонго. Бусад хүн чамайг таана.";
+
+await set(path("gameState"),{
+active:true,type:selectedGame,phase:"playing",
+data,startedAt:Date.now(),round:Date.now()
+});
+}
+
+function renderGame(state){
+renderedGameKey=state.type+":"+state.phase+":"+(state.data?.index??"");
+show("play");
+
+$("gameLabel").textContent=games.find(g=>g.id===state.type)?.name||"ТОГЛООМ";
+setHostControls(state);
+
+const d=state.data||{};
+let html=gameRules(games.find(g=>g.id===state.type));
+
+if(state.phase==="results"){
+html+=`<div class="question">🏆 Тоглоом дууслаа!</div>
+<div class="feed">${resultLines(state)}</div>`;
+$("gameContent").innerHTML=html;
+return;
+}
+
+if(state.type==="meme"){
+html+=`
+<div class="question">😂 Meme Battle</div>
+<p>${esc(d.prompt)}</p>
+${state.phase==="voting"?
+'<p class="notice">Бусдын тайлбарт санал өг. Өөрийнхөө тайлбарт санал өгөхгүй.</p>':
+`<textarea class="field" id="memeText" placeholder="Инээдтэй тайлбараа бич…"></textarea>
+<button class="btn" id="submitMeme" style="margin-top:10px">ИЛГЭЭХ</button>`}
+<div id="memeFeed" class="feed"></div>`;
+}
+
+if(state.type==="truth"){
+html+=`
+<div class="question">🔥 Үнэн эсвэл даалгавар</div>
+<div class="answers">
+<button class="answer" id="truthBtn">ҮНЭН 💬</button>
+<button class="answer" id="dareBtn">ДААЛГАВАР 🔥</button>
+</div>
+<div id="truthResult" class="notice"></div>
+<button class="btn hidden" id="truthDone" style="margin-top:12px">БИЕЛҮҮЛСЭН ✓ (+1)</button>`;
+}
+
+if(state.type==="quiz"){
+const q=quiz[d.index||0];
+html+=`
+<div class="question">${esc(q.q)}</div>
+<div class="pill">Асуулт ${(d.index||0)+1} / ${quiz.length}</div>
+<div class="answers">
+${q.o.map((a,i)=>`<button class="answer" data-answer="${i}">${esc(a)}</button>`).join("")}
+</div>
+<div id="quizResult" class="notice"></div>`;
+}
+
+if(state.type==="secret"){
+html+=`
+<div class="question">🤫 Secret Box</div>
+<textarea class="field" id="secretText" placeholder="Нэргүй хөгжилтэй нууц эсвэл confession…"></textarea>
+<button class="btn" id="sendSecret" style="margin-top:10px">НЭРГҮЙ ИЛГЭЭХ</button>
+<div id="secretFeed" class="feed"></div>`;
+}
+
+if(state.type==="wheel"){
+html+=`
+<div class="question">🎡 Хэн азтан болох вэ?</div>
+<div class="wheel"><span id="wheelName">SPIN!</span></div>
+${isHost?'<button class="btn" id="spinBtn">ЭРГҮҮЛЭХ</button>':
+'<p class="muted">Өрөөний эзэн хүрдийг эргүүлнэ.</p>'}
+<div id="wheelWinner" class="notice"></div>`;
+}
+
+if(state.type==="who"){
+html+=`
+<div class="question">🕵️ WHO AM I?</div>
+<p>Нууц дүрээ сонго. Бусад тоглогчид чиний дүрийг таана.</p>
+<div class="answers">
+${characters.map((a,i)=>`<button class="answer" data-character="${i}">${a}</button>`).join("")}
+</div>
+<div id="whoFeed" class="feed"></div>`;
+}
+
+$("gameContent").innerHTML=html;
+wireGame(state);
+refreshGame(state);
+}
+
+function resultLines(s){
+const d=s.data||{};
+
+if(s.type==="meme"){
+const subs=Object.entries(d.submissions||{});
+return subs.map(([id,x])=>`
+<div class="feeditem">${esc(x.text)} — 
+${Object.values(d.votes||{}).filter(v=>v===id).length} санал
+</div>`).join("")||"Оролцогчийн бүтээл алга.";
+}
+
+if(s.type==="wheel"){
+return `<div class="feeditem">Азтан: <b>${esc(playerList().find(p=>p.id===d.winner)?.name||"—")}</b></div>`;
+}
+
+return `<div class="feeditem">Нийт оноог доорх хүснэгтээс харна уу.</div>`;
+}
+
+function wireGame(s){
+const base="gameState/data";
+
+if(s.type==="meme"){
+const btn=$("submitMeme");
+if(btn)btn.onclick=async()=>{
+const v=$("memeText").value.trim();
+if(!v)return;
+await set(path(`${base}/submissions/${me}`),{text:v,by:me});
+$("memeText").value="";
+$("gameHint").textContent="Тайлбар илгээгдлээ!";
+};
+}
+
+if(s.type==="truth"){
+const pick=kind=>{
+const list=kind==="truth"?truths:dares;
+$("truthResult").textContent=list[Math.floor(Math.random()*list.length)];
+$("truthDone").classList.remove("hidden");
+};
+
+$("truthBtn").onclick=()=>pick("truth");
+$("dareBtn").onclick=()=>pick("dare");
+
+$("truthDone").onclick=async()=>{
+const done=await get(path(`gameState/data/done/${me}`));
+if(done.exists())return alert("Та энэ даалгаврын оноогоо авсан байна.");
+await set(path(`gameState/data/done/${me}`),true);
+await addPoints(me,1);
+$("truthDone").disabled=true;
+$("truthResult").textContent+=" — 1 оноо авлаа!";
+};
+}
+
+if(s.type==="quiz"){
+document.querySelectorAll("[data-answer]").forEach(b=>{
+b.onclick=async()=>{
+const already=await get(path(`gameState/data/answers/${me}`));
+if(already.exists()){
+$("quizResult").textContent="Та аль хэдийн хариулсан байна.";
+return;
+}
+const chosen=Number(b.dataset.answer);
+const q=quiz[s.data.index||0];
+const correct=chosen===q.a;
+
+await set(path(`gameState/data/answers/${me}`),{chosen,correct});
+if(correct)await addPoints(me,1);
+
+$("quizResult").textContent=correct?"🎉 Зөв! +1 оноо":"Харамсалтай, буруу хариулт.";
+document.querySelectorAll("[data-answer]").forEach(x=>x.disabled=true);
+};
+});
+}
+
+if(s.type==="secret"){
+const b=$("sendSecret");
+b.onclick=async()=>{
+const v=$("secretText").value.trim();
+if(!v)return;
+const id=push(path(`${base}/secrets`)).key;
+await set(path(`${base}/secrets/${id}`),{text:v,by:me});
+$("secretText").value="";
+$("gameHint").textContent="Нууц амжилттай илгээгдлээ.";
+};
+}
+
+if(s.type==="wheel"&&isHost){
+$("spinBtn").onclick=async()=>{
+const ps=playerList();
+if(!ps.length)return;
+const winner=ps[Math.floor(Math.random()*ps.length)];
+await update(path("gameState/data"),{winner:winner.id});
+await addPoints(winner.id,1);
+};
+}
+
+if(s.type==="who"){
+document.querySelectorAll("[data-character]").forEach(b=>{
+b.onclick=async()=>{
+await set(path(`gameState/data/characters/${me}`),Number(b.dataset.character));
+$("gameHint").textContent="Нууц дүр хадгалагдлаа. Бусад хүн таах боломжтой.";
+};
+});
+}
+}
+
+function refreshGame(s){
+const d=s.data||{};
+
+if(s.type==="meme"){
+const feed=$("memeFeed");
+if(feed){
+const subs=d.submissions||{};
+const votes=d.votes||{};
+
+feed.innerHTML=Object.entries(subs).map(([id,x])=>`
+<div class="feeditem">
+<b>${esc(playerList().find(p=>p.id===x.by)?.name||"Тоглогч")}</b>
+<p>${esc(x.text)}</p>
+${s.phase==="voting"&&x.by!==me?
+`<button class="btn secondary voteBtn" data-vote="${id}">
+${votes[me]===id?"Санал өгсөн ✓":"САНАЛ ӨГӨХ"}</button>`:
+`<span class="muted">${Object.values(votes).filter(v=>v===id).length} санал</span>`}
+</div>`).join("")||"Одоогоор тайлбар алга.";
+
+feed.querySelectorAll("[data-vote]").forEach(b=>{
+b.onclick=async()=>{
+if(votes[me])return alert("Та саналаа аль хэдийн өгсөн.");
+await set(path(`gameState/data/votes/${me}`),b.dataset.vote);
+};
+});
+}
+}
+
+if(s.type==="secret"){
+const feed=$("secretFeed");
+if(feed){
+const secrets=d.secrets||{};
+feed.innerHTML=Object.entries(secrets).map(([id,x])=>`
+<div class="feeditem">
+<p>🤫 ${esc(x.text)}</p>
+<select class="field secretGuess" data-secret="${id}">
+<option value="">Эзнийг таах…</option>
+${playerList().filter(p=>p.id!==me).map(p=>
+`<option value="${p.id}">${esc(p.name)}</option>`).join("")}
+</select>
+<button class="btn secondary guessBtn" data-secret="${id}">ТААХ</button>
+<span class="muted" id="guess-${id}"></span>
+</div>`).join("")||"Нууц хараахан алга.";
+
+feed.querySelectorAll(".guessBtn").forEach(b=>{
+b.onclick=async()=>{
+const id=b.dataset.secret;
+const sel=feed.querySelector(`select[data-secret="${id}"]`);
+if(!sel.value)return;
+
+const prior=await get(path(`gameState/data/guesses/${me}/${id}`));
+if(prior.exists())return alert("Та энэ нууцыг аль хэдийн таасан.");
+
+const secret=secrets[id];
+await set(path(`gameState/data/guesses/${me}/${id}`),sel.value);
+
+if(sel.value===secret.by){
+await addPoints(me,2);
+$("gameHint").textContent="Зөв таалаа! +2 оноо";
+}else{
+$("gameHint").textContent="Буруу таалаа. Дараагийнхыг оролдоорой.";
+}
+b.disabled=true;
+};
+});
+}
+}
+
+if(s.type==="wheel"&&$("wheelWinner")){
+const w=d.winner;
+if(w){
+$("wheelWinner").textContent="🎉 Азтан: "+(playerList().find(p=>p.id===w)?.name||"Тоглогч");
+$("wheelName").textContent=playerList().find(p=>p.id===w)?.name||"АЗТАН";
+}
+}
+
+if(s.type==="who"){
+const feed=$("whoFeed");
+if(feed){
+const picks=d.characters||{};
+feed.innerHTML=Object.entries(picks).filter(([id])=>id!==me).map(([id,index])=>`
+<div class="feeditem">
+<b>${esc(playerList().find(p=>p.id===id)?.name||"Тоглогч")}</b>
+<p>Нууц дүрийг нь таа:</p>
+<select class="field whoGuess" data-target="${id}">
+<option value="">Дүр сонго…</option>
+${characters.map((c,i)=>`<option value="${i}">${c}</option>`).join("")}
+</select>
+<button class="btn secondary whoGuessBtn" data-target="${id}">ТААХ</button>
+<span class="muted" id="who-${id}"></span>
+</div>`).join("")||"Бусад тоглогч дүрээ сонгохыг хүлээж байна.";
+
+feed.querySelectorAll(".whoGuessBtn").forEach(b=>{
+b.onclick=async()=>{
+const target=b.dataset.target;
+const sel=feed.querySelector(`select[data-target="${target}"]`);
+if(sel.value==="")return;
+
+const old=await get(path(`gameState/data/guesses/${me}/${target}`));
+if(old.exists())return alert("Та энэ хүний дүрийг аль хэдийн таасан.");
+
+await set(path(`gameState/data/guesses/${me}/${target}`),Number(sel.value));
+
+if(Number(sel.value)===picks[target]){
+await addPoints(me,2);
+$("gameHint").textContent="Зөв таалаа! +2 оноо";
+}else{
+$("gameHint").textContent="Буруу таалаа.";
+}
+b.disabled=true;
+};
+});
+}
+}
+
+scoreBoard("playScores");
+}
+
+async function finishGame(){
+if(!isHost)return;
+
+const snap=await get(path("gameState"));
+const s=snap.val();
+
+if(s.type==="meme"&&s.phase!=="voting"){
+await update(path("gameState"),{phase:"voting"});
+return;
+}
+
+if(s.type==="meme"){
+const votes=s.data?.votes||{};
+const counts={};
+Object.values(votes).forEach(id=>counts[id]=(counts[id]||0)+1);
+const winner=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]?.[0];
+
+if(winner){
+const by=s.data.submissions[winner].by;
+await addPoints(by,3);
+}
+}
+
+await update(path("gameState"),{
+phase:"results",finishedAt:Date.now()
+});
+}
+
+async function nextQuestion(){
+if(!isHost)return;
+
+const s=(await get(path("gameState"))).val();
+const next=(s.data.index||0)+1;
+
+if(next>=quiz.length){
+await update(path("gameState"),{phase:"results",finishedAt:Date.now()});
+return;
+}
+
+await update(path("gameState"),{
+data:{index:next},phase:"playing"
+});
+}
+
+async function leave(){
+if(roomUnsub){
+roomUnsub();
+roomUnsub=null;
+}
+
+if(db&&room&&me){
+await remove(path(`players/${me}`));
+}
+
+room=null;
+me=null;
+roomData=null;
+renderedGameKey="";
+show("home");
+}
+
+$("createBtn").onclick=create;
+$("joinBtn").onclick=join;
+$("startBtn").onclick=start;
+$("leaveBtn").onclick=leave;
+$("backLobby").onclick=()=>show("lobby");
+
+$("copyBtn").onclick=()=>{
+navigator.clipboard.writeText(room)
+.then(()=>$("copyBtn").textContent="ХУУЛАГДЛАА ✓")
+.catch(()=>alert("Код: "+room));
+};
+
+try{
+const app=initializeApp(firebaseConfig);
+db=getDatabase(app);
+$("connection").textContent="● Firebase холбогдсон";
+$("connection").style.color="#72ffc6";
+}catch(e){
+$("connection").textContent="Firebase тохиргоо алдаатай";
+console.error(e);
+}
 </script>
-</body></html>
+</body>
+</html>
