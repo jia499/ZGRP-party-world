@@ -58,15 +58,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, set, get, update, onValue, push, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-/* FIREBASE SETUP: paste your Firebase web app config here. */
-const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://PASTE_PROJECT_ID-default-rtdb.firebaseio.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  const firebaseConfig = {
+  apiKey: "AIzaSyAdgVVA0yu2sLoZNj_q4MRw15HPgZ83aXI",
+  authDomain: "party-world-zgrp.firebaseapp.com",
+  databaseURL: "https://party-world-zgrp-default-rtdb.firebaseio.com",
+  projectId: "party-world-zgrp",
+  storageBucket: "party-world-zgrp.firebasestorage.app",
+  messagingSenderId: "661055365063",
+  appId: "1:661055365063:web:495147aeb7244cef5443e2",
+  measurementId: "G-E6FVHSMSNH"
 };
 const configured = !Object.values(firebaseConfig).some(v => String(v).includes("PASTE_"));
 let db=null, room=null, me=null, isHost=false, unsubscribe=null, currentGame=null, selectedGame="meme";
